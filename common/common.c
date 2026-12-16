@@ -1024,6 +1024,11 @@ void become_user(struct passwd *pw)
 		return;
 	}
 
+	setenv("HOME", pwd->pw_dir, 1);
+	setenv("USER", pw->pw_name, 1);
+	setenv("LOGNAME", pw->pw_name, 1);
+
+
 	upsdebugx(1, "Succeeded to become_user(%s): now UID=%jd GID=%jd",
 		pw->pw_name, final_uid, (intmax_t)getgid());
 #else	/* WIN32 */
